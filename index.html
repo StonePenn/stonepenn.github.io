@@ -329,10 +329,10 @@ footer .section-title span{color:#acacb8}
 .illustration .art{width:108%;margin-left:-4%}
 .annotation{display:none}
 #about{border-top:1px solid var(--hair)}
-.resume .dewu .role{color:#365e9b;font-weight:500;margin:.2em 0 .7em}
-.resume .dewu p:not(.role){line-height:1.78;margin:.55em 0 0;text-wrap:pretty}
-.resume .dewu strong{color:var(--ink);font-weight:600;margin-right:.65em}
-.resume .dewu b{color:var(--ink)}
+.resume .internships .role{color:#365e9b;font-weight:500;margin:.2em 0}
+.resume .internships p:not(.role){line-height:1.7;text-wrap:pretty}
+.resume .internships b{color:var(--ink);text-wrap:balance}
+.resume .internships dt{white-space:nowrap}
 #profile{scroll-margin-top:1.5rem;margin-top:3rem}
 #profile .art{outline:1px solid var(--hair)}
 #book{--jump:54px;max-width:1680px;margin:0 auto}
@@ -697,17 +697,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </section>
           <section>
             <h3>实习经历 <small>Experience</small></h3>
-            <dl>
+            <dl class="internships">
               <dt>2026.10 – 2026.12</dt>
-              <dd class="dewu">
+              <dd>
                 <b>上海得物信息集团有限公司</b>
                 <p class="role">增长策略产品实习生</p>
-                <p><strong>社区产品</strong>围绕社区 AI 小游戏的用户增长目标，梳理游戏玩法、用户流转与分享链路，撰写 PRD，并通过 Vibe Coding 独立上线 <b>3 款小游戏</b>。</p>
-                <p><strong>激励策略</strong>协同运营制定抽象系列游戏的站外传播策略，针对华为机型设计推送通知，并为玩家和 UGC 开发者设计激励方案。</p>
-                <p><strong>数据复盘</strong>开展 A/B 实验，结合 UV、次日留存和 UGC 发布量分析用户互动与分享表现，完成策略归因和效果评估，撰写复盘报告。</p>
+                <p>独立上线 3 款社区 AI 小游戏，设计玩家与 UGC 开发者激励策略，并通过 A/B 实验评估增长效果。</p>
               </dd>
-              <dt>2026.08 – 2026.09</dt><dd><b>广州汽车集团股份有限公司</b><p>智能座舱产品线 · 座舱产品体验部</p><p>参与车机桌面照片墙设计，负责用户调研、人群分析、产品原型和组件库。</p></dd>
-              <dt>2024.06 – 2024.07</dt><dd><b>浪尖设计集团 · 德国 Ergosign</b><p>意谷智联科技有限公司 · UX 设计实习生</p><p>在车企合作项目中调研华东地区的审美偏好和市场，整理审美模型与分析报告。</p></dd>
+              <dt>2026.07 – 2026.09</dt>
+              <dd>
+                <b>广州汽车集团股份有限公司</b>
+                <p class="role">智能座舱产品实习生</p>
+                <p>从用户调研中提炼 16 条有效需求，完成车机 AI 照片墙的产品定义与核心交互设计。</p>
+              </dd>
+              <dt>2024.06 – 2024.08</dt>
+              <dd>
+                <b>浪尖设计集团 · 德国 Ergosign GmbH</b>
+                <p class="role">用户体验设计实习生</p>
+                <p>以温州为样本调研华东地区文化审美，用 Tripo3D 重建 10+ 件传统器具，提炼设计约束与机会点。</p>
+              </dd>
             </dl>
           </section>
           <details><summary>项目经历 <small>Projects</small></summary><dl id="experience"></dl></details>
@@ -879,7 +887,7 @@ const stories = {
 const notes={
   0:'交互设计、AI 智能体、智能座舱、小程序与科普游戏。六个项目记录了我在 2025 至 2026 年间整理的设计实践。',
   1:'从个人简介开始，依次阅读 WANDER、汽车造型知识图谱、AuraNest、AI 座舱智能体、洞悉和遇九章。',
-  2:'我叫潘思彤，在同济大学学习智能媒体交互设计。2026 年 10 月至 12 月在上海得物信息集团有限公司担任增长策略产品实习生，独立上线 3 款社区 AI 小游戏，负责激励策略设计和数据复盘。',
+  2:'同济大学智能媒体交互设计方向，曾在得物、广汽和浪尖设计集团 · 德国 Ergosign GmbH 实习，分别参与增长策略、智能座舱产品和用户体验设计。',
   3:'周末想去露营，攻略、行车路线和营地信息却散落在不同应用里。WANDER 把它们整理成一份可以在车上使用、途中调整、回家后分享的路书。',
   4:'先从问卷和竞品中找出规划难题，再按出发前、旅途中和返程后组织功能。原型完成后，观察用户第一次操作导航时遇到的问题。',
   5:'自驾和露营常常发生在同一次出行里。两组市场数据分别说明人们怎样出游，以及露营消费怎样变化。',
@@ -970,10 +978,11 @@ const notes={
 'use strict';
 const $ = selector => document.querySelector(selector);
 const pad = n => String(n).padStart(2,'0');
-const pathFor = n => 'images/page' + pad(n) + '.webp';
-const thumbFor = n => 'thumbs/page' + pad(n) + '.webp';
+const revision = n => typeof mediaFiles==='undefined' && location.protocol==='https:' && [2,3,25,37,58,69,77].includes(n) ? '?v=20261230-covers' : '';
+const pathFor = n => 'images/page' + pad(n) + '.webp' + revision(n);
+const thumbFor = n => 'thumbs/page' + pad(n) + '.webp' + revision(n);
 const narrow = matchMedia('(max-width:760px)');
-const coverFor = n => 'covers/page'+pad(n)+'.webp';
+const coverFor = n => 'covers/page'+pad(n)+'.webp' + revision(n);
 const media = matchMedia('(hover:hover) and (pointer:fine)');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const preview = $('.preview-image');
@@ -1105,7 +1114,6 @@ function visual(index,trim=false){
     if(index===80)lower=6.4;
     if([3,21,77].includes(index)){upper=8.4;lower=7.6}
     if(index===22){upper=0;lower=0}
-    if([3,25,37,58].includes(index))upper=19.7;
     button.style.setProperty('--ratio','3840 / '+(2160*(1-(upper+lower)/100)));
     img.style.setProperty('--offset',-upper+'%');
   }
